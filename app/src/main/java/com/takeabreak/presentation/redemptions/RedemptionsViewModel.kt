@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.takeabreak.di.appContainer
 import com.takeabreak.domain.model.Redemption
 import com.takeabreak.domain.model.RedemptionStatus
+import com.takeabreak.domain.model.Reward
 import com.takeabreak.domain.repository.NetworkMonitor
 import com.takeabreak.domain.usecase.GetRedemptions
 import com.takeabreak.domain.usecase.GetRewards
@@ -18,8 +19,8 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
-// title es null si el premio ya salió del catálogo
-data class RedemptionRow(val redemption: Redemption, val title: String?)
+// reward es null si el premio ya salió del catálogo
+data class RedemptionRow(val redemption: Redemption, val reward: Reward?)
 
 class RedemptionsViewModel(
     getRedemptions: GetRedemptions,
@@ -30,10 +31,10 @@ class RedemptionsViewModel(
     // Los activos arriba, que son los que se pueden mostrar en el comercio
     val state: StateFlow<ScreenState<List<RedemptionRow>>> =
         combine(getRedemptions(), getRewards()) { redemptions, rewards ->
-            val titles = rewards.associate { it.id to it.title }
+            val byId = rewards.associateBy { it.id }
             redemptions
                 .sortedByDescending { it.status == RedemptionStatus.ACTIVE }
-                .map { RedemptionRow(it, titles[it.rewardId]) }
+                .map { RedemptionRow(it, byId[it.rewardId]) }
         }.toScreenState(network.isOnline, viewModelScope) { it.isEmpty() }
 
     // Al abrir la pantalla y cada vez que vuelve la red
