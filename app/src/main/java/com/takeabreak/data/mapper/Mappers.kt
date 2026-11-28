@@ -10,6 +10,7 @@ import com.takeabreak.data.remote.RedemptionDto
 import com.takeabreak.data.remote.RewardDto
 import com.takeabreak.domain.model.BreakSession
 import com.takeabreak.domain.model.Business
+import com.takeabreak.domain.model.BusinessCategory
 import com.takeabreak.domain.model.Coordinates
 import com.takeabreak.domain.model.Redemption
 import com.takeabreak.domain.model.RedemptionStatus
@@ -41,7 +42,8 @@ fun BreakSession.toEntity() = BreakSessionEntity(
     bonusPoints = bonusPoints,
 )
 
-fun BusinessEntity.toDomain() = Business(id, name, address, neighborhood, Coordinates(lat, lng), openingHours)
+fun BusinessEntity.toDomain() =
+    Business(id, name, address, neighborhood, Coordinates(lat, lng), openingHours, BusinessCategory.fromName(category))
 
 fun RewardWithBusiness.toDomain() = Reward(
     id = reward.id,
@@ -61,7 +63,7 @@ fun RedemptionEntity.toDomain() = Redemption(
     expiresAt = expiresAt?.let(Instant::ofEpochMilli),
 )
 
-fun BusinessDto.toEntity() = BusinessEntity(id, name, address, neighborhood, lat, lng, openingHours)
+fun BusinessDto.toEntity() = BusinessEntity(id, name, address, neighborhood, lat, lng, openingHours, category)
 
 fun RewardDto.toEntity() = RewardEntity(id, businessId, title, points, dailyStock, updatedAt)
 
