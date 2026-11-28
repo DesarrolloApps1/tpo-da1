@@ -14,4 +14,8 @@ data class HomeSummary(
     val pendingPoints: Int = 0,
     // Lo que se puede gastar: lo define el servidor. Sin ninguna sincronización todavía, el cálculo local
     val spendable: Int = balance,
+    // true si la meta no la eligió el usuario sino que se sugiere (el premio más barato que falta)
+    val goalSuggested: Boolean = false,
+    // Minutos válidos lejos del teléfono desde el lunes
+    val weekMinutes: Int = 0,
 )

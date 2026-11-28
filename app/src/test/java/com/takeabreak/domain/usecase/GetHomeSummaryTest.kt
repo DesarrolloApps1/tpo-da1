@@ -86,4 +86,35 @@ class GetHomeSummaryTest {
 
         assertEquals(150, getHomeSummary().first().balance)
     }
+
+    @Test
+    fun `sin meta elegida se sugiere el premio mas barato que todavia no alcanza`() = runTest {
+        rewards.rewards.value = listOf(reward("cafe", points = 100), reward("libro", points = 400), reward("yoga", points = 300))
+        points.lastKnownBalance.value = 150
+
+        val summary = getHomeSummary().first()
+
+        assertEquals("yoga", summary.goal?.id)
+        assertEquals(true, summary.goalSuggested)
+    }
+
+    @Test
+    fun `la meta elegida tiene prioridad sobre la sugerida`() = runTest {
+        rewards.rewards.value = listOf(reward("cafe", points = 100), reward("yoga", points = 300))
+        val settings = FakeSettingsRepository().apply { goalRewardId.value = "cafe" }
+        val withGoal = GetHomeSummary(breaks, redemptions, rewards, settings, points, today = { today })
+
+        val summary = withGoal().first()
+
+        assertEquals("cafe", summary.goal?.id)
+        assertEquals(false, summary.goalSuggested)
+    }
+
+    @Test
+    fun `minutos de la semana desde el lunes`() = runTest {
+        // 2026-11-12 es jueves: cuentan jueves, miércoles y lunes, no el domingo anterior
+        breaks.sessions.value = listOf(session(0, 60), session(1, 30), session(3, 20), session(4, 50))
+
+        assertEquals(110, getHomeSummary().first().weekMinutes)
+    }
 }
