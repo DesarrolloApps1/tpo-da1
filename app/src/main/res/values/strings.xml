@@ -207,6 +207,10 @@
         <item quantity="one">Racha: %1$d día</item>
         <item quantity="other">Racha: %1$d días seguidos</item>
     </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
     <string name="home_affordable">Te alcanza hoy</string>
     <string name="home_goal">Tu meta: %1$s</string>
     <string name="home_goal_reached">Ya te alcanza para tu meta.</string>
@@ -228,4 +232,71 @@
     <string name="deliver_failed">No pudimos confirmar la entrega. Probá de nuevo.</string>
     <string name="home_pending">%1$d pts por confirmar. Se confirman solos cuando hay conexión; el aviso puede demorarse, los puntos no se pierden.</string>
     <string name="redeem_now">Ahora %1$s</string>
+
+    <!-- Inicio con el diseño de Figma (frames 08 a 12) -->
+    <string name="home_your_points">Tus puntos</string>
+    <string name="home_pts_unit">pts</string>
+    <string name="home_away">≈ %1$s lejos del celu</string>
+    <string name="home_today_ring">hoy</string>
+    <string name="home_hero_description">Tenés %1$d puntos. Hoy sumaste %2$d de %3$d.</string>
+    <string name="home_goal_label">Tu meta</string>
+    <string name="home_goal_suggested">Próxima meta</string>
+    <string name="home_goal_progress">%1$d / %2$d pts</string>
+    <string name="home_goal_left">Faltan %1$d pts ≈ %2$s de break</string>
+    <string name="home_goal_ready">¡Ya te alcanza!</string>
+    <string name="home_streak_label">Racha</string>
+    <string name="home_week_label">Esta semana</string>
+    <string name="home_see_all">Ver todo</string>
+
+    <!-- Detalle del premio (frames 17 y 18) -->
+    <string name="back">Volver</string>
+    <string name="reward_affordable">Te alcanza</string>
+    <string name="reward_missing_chip">Faltan %1$d pts</string>
+    <string name="reward_missing_time">Son ≈ %1$s más de break</string>
+    <string name="reward_see_on_map">Ver en mapa</string>
+    <string name="reward_daily_stock">Hasta %1$d canjes por día</string>
+    <string name="reward_in_person">Canje presencial · el código dura 10 min</string>
+    <string name="reward_left_after">Después del canje te quedan %1$d pts</string>
+    <string name="reward_redeem_for">Canjear por %1$d pts</string>
+    <string name="reward_goal_set">Es tu meta</string>
+
+    <!-- Código (frame 20) -->
+    <string name="code_title">Mostrale esto al local</string>
+    <string name="code_qr_description">Código QR del canje %1$s</string>
+    <string name="code_expires_in">Vence en %1$02d:%2$02d</string>
+    <string name="code_brightness">Subimos el brillo para que se lea bien</string>
+    <string name="close">Cerrar</string>
+
+    <!-- Mis canjes (frame 26) -->
+    <string name="redemptions_active">Activos</string>
+    <string name="redemptions_previous">Anteriores</string>
+    <string name="redemptions_active_subtitle">%1$s · vence en %2$d:%3$02d</string>
+    <string name="redemptions_chip_used">Usado</string>
+    <string name="redemptions_chip_expired">Vencido</string>
+    <string name="redemptions_chip_refunded">Devuelto</string>
+    <string name="redemptions_used_on">Canjeado el %1$s</string>
+    <string name="redemptions_expired_on">Puntos devueltos · %1$s</string>
+    <string name="redemptions_refunded_on">Puntos devueltos · %1$s</string>
+
+    <!-- Explorar (frames 13 a 16) -->
+    <string name="explore_search_hint">Buscar café, librería, clase…</string>
+    <string name="explore_clear_search">Borrar búsqueda</string>
+    <string name="explore_all">Todo</string>
+    <plurals name="explore_count">
+        <item quantity="one">%1$d premio cerca</item>
+        <item quantity="other">%1$d premios cerca</item>
+    </plurals>
+    <string name="explore_sorted_distance">Ordenado por distancia</string>
+    <string name="explore_sorted_name">De la A a la Z · activá la ubicación para ordenar por cercanía</string>
+    <string name="explore_no_results">Nada coincide con la búsqueda. Probá con otra palabra o elegí Todo.</string>
+    <string name="explore_my_location">Mi ubicación</string>
+
+    <!-- Tipos de comercio -->
+    <string name="category_coffee">Café</string>
+    <string name="category_books">Librerías</string>
+    <string name="category_ice_cream">Heladerías</string>
+    <string name="category_wellness">Bienestar</string>
+    <string name="category_bakery">Panaderías</string>
+    <string name="category_grocery">Verdulerías</string>
+    <string name="category_other">Otros</string>
 </resources>
