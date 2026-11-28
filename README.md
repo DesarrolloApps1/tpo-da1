@@ -46,6 +46,8 @@ Desde consola:
 ./gradlew connectedDebugAndroidTest   # Room, workers y RNF04; necesita un emulador prendido
 ```
 
+`ScreensTest` corre con los tests unitarios y deja una captura de cada pantalla en `app/build/outputs/screens/`.
+
 ## Arquitectura
 
 MVVM con Clean Architecture. Las dependencias apuntan hacia el dominio: la UI conoce al ViewModel, el ViewModel a los casos de uso y los casos de uso solo a interfaces de repositorio. Room es la única fuente de verdad: la red actualiza Room y Room avisa a la UI por `Flow`.
@@ -86,6 +88,33 @@ Deep links (los usan las notificaciones; se prueban con `adb shell am start -a a
 
 Cerrar sesión borra el token y los datos de la cuenta, pero no las pausas ni los canjes locales: el saldo es pausas − canjes no devueltos, así que borrar los canjes inflaría el saldo al volver a entrar.
 
+## Tecnologías
+
+| Tecnología | Para qué se usa |
+|---|---|
+| Kotlin + Jetpack Compose (Material 3) | Toda la interfaz, con el tema y los íconos del sistema de diseño de Figma |
+| Navigation Compose | Pestañas, detalle, canje, código y deep links de las notificaciones |
+| ViewModel + StateFlow | Estado de cada pantalla (`UiState`: carga, contenido, vacío, error y offline) |
+| Room | Pausas, catálogo y canjes: la única fuente de verdad, también sin conexión |
+| DataStore | Preferencias, meta, checkpoint de lectura y token cifrado |
+| Retrofit + kotlinx.serialization | API del backend |
+| WorkManager | Lectura de pausas cada 15 min y sincronización de puntos y catálogo |
+| UsageStatsManager | Eventos de bloqueo y pantalla para detectar pausas sin sensores |
+| Play Services Location + Maps Compose | Orden por distancia y mapa de Explorar |
+| Credential Manager | Acceso con Google |
+| ZXing (core) | QR del código de canje |
+| JUnit, Turbine, MockWebServer, Robolectric, Kover | Tests de dominio, datos, ViewModels y pantallas; cobertura de `domain` |
+
+## Decisiones relevantes
+
+- **Detección pasiva:** no hay botón de "empezar pausa". Android guarda los eventos de bloqueo y la app los lee después desde un checkpoint, así que no se pierde ninguna pausa aunque la app esté cerrada.
+- **El servidor define el saldo:** el teléfono manda solo el total de puntos de cada día y recibe el saldo que se puede gastar. Lo que todavía no se informó se ve como "por confirmar".
+- **Canje con conexión:** el código lo genera el servidor, que valida stock y saldo de forma atómica. Sin red no se descuenta nada.
+- **Idempotencia:** el teléfono genera el UUID del canje; un reintento nunca lo duplica.
+- **Entrega con PIN:** el cajero confirma el canje con el PIN del local, con 5 intentos.
+- **Fitts y una mano:** las acciones principales van abajo, en botones de 56 dp; lo que se usa poco (perfil, fijar meta) va arriba.
+- **Código legible en el local:** QR, código grande separado en dos grupos, brillo al máximo mientras se muestra y la hora con segundos para distinguirlo de una captura.
+
 ## Estado
 
 Requisitos funcionales de la consigna:
@@ -94,14 +123,14 @@ Requisitos funcionales de la consigna:
 |---|---|---|
 | RF01 | Detecta pausas con el bloqueo de pantalla y las valida con las reglas de puntos | Implementado y con tests de dominio |
 | RF02 | Saldo, meta, historial por día y racha | Implementado |
-| RF03 | Catálogo de premios con sincronización offline | Implementado: lista por distancia o de la A a la Z, filtro "Me alcanza" y mapa con la API key de Maps |
+| RF03 | Catálogo de premios con sincronización offline | Implementado: lista por distancia o de la A a la Z, buscador, chips "Te alcanza" y por tipo de comercio, y mapa con la API key de Maps |
 | RF04 | Canje con código del servidor y confirmación de entrega con el PIN del comercio | Implementado. El canje necesita conexión |
 
 Pendiente, con su motivo:
 
 | Pendiente | Dónde | Motivo |
 |---|---|---|
-| Pruebas instrumentadas y en dispositivo real (`connectedDebugAndroidTest`, TalkBack, prueba con usuarios) | `androidTest/` | Se corren en un teléfono o emulador real |
+| TalkBack en dispositivo y prueba con usuarios | US-11 | Se hacen en un teléfono real. Las pantallas principales tienen tests de Compose con Robolectric (`ScreensTest`) |
 
 Limitaciones conocidas: una app modificada puede informar hasta 240 pts por día y cuenta (Play Integrity queda como trabajo futuro); la notificación de una pausa puede demorarse; no hay pagos reales; los comercios y premios son datos de ejemplo.
 
