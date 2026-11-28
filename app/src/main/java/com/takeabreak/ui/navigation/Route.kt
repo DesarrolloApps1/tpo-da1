@@ -16,4 +16,6 @@ sealed interface Route {
     @Serializable data class RewardDetail(val id: String) : Route
     @Serializable data class Redeem(val id: String) : Route
     @Serializable data class Deliver(val id: String) : Route
+    // Un canje ya hecho, abierto desde Mis canjes
+    @Serializable data class Code(val id: String) : Route
 }

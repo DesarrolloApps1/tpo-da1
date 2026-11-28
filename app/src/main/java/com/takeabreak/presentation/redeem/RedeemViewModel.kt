@@ -10,6 +10,7 @@ import com.takeabreak.di.appContainer
 import com.takeabreak.domain.model.RedeemError
 import com.takeabreak.domain.model.RedeemResult
 import com.takeabreak.domain.model.Redemption
+import com.takeabreak.domain.model.Reward
 import com.takeabreak.domain.usecase.GetRedemptions
 import com.takeabreak.domain.usecase.GetRewards
 import com.takeabreak.domain.usecase.RedeemReward
@@ -17,9 +18,12 @@ import com.takeabreak.presentation.ErrorCause
 import com.takeabreak.presentation.ScreenState
 import com.takeabreak.presentation.UiState
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -35,6 +39,11 @@ class RedeemViewModel(
 
     private val _state = MutableStateFlow(ScreenState<Redemption>(UiState.Empty))
     val state: StateFlow<ScreenState<Redemption>> = _state.asStateFlow()
+
+    // Título y comercio que acompañan al código
+    val reward: StateFlow<Reward?> = getRewards()
+        .map { rewards -> rewards.firstOrNull { it.id == rewardId } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     init {
         // Tras process death vuelve a mostrar el código en vez de ofrecer canjear de nuevo

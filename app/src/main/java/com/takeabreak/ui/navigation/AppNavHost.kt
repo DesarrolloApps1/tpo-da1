@@ -63,6 +63,7 @@ import com.takeabreak.domain.model.AppPermission
 import com.takeabreak.platform.permissions.openSettingsFor
 import com.takeabreak.ui.screens.PermissionDeniedScreen
 import com.takeabreak.ui.screens.SplashScreen
+import com.takeabreak.ui.screens.CodeScreen
 import com.takeabreak.ui.screens.DeliverScreen
 import com.takeabreak.ui.screens.ActivityScreen
 import com.takeabreak.ui.screens.ExploreScreen
@@ -172,14 +173,20 @@ fun AppNavHost(
                     )
                 }
                 composable<Route.Home>(deepLinks = listOf(navDeepLink { uriPattern = DeepLinks.HOME })) {
-                    HomeScreen(onRewardClick = { navController.navigate(Route.RewardDetail(it)) })
+                    HomeScreen(
+                        onRewardClick = { navController.navigate(Route.RewardDetail(it)) },
+                        onSeeAll = { navController.navigateToTab(Route.Explore) },
+                    )
                 }
                 composable<Route.Explore> {
                     ExploreScreen(onRewardClick = { navController.navigate(Route.RewardDetail(it)) })
                 }
                 composable<Route.Activity> { ActivityScreen() }
                 composable<Route.RewardDetail>(deepLinks = listOf(navDeepLink<Route.RewardDetail>(basePath = DeepLinks.REWARD))) {
-                    RewardDetailScreen(onRedeem = { navController.navigate(Route.Redeem(it)) })
+                    RewardDetailScreen(
+                        onRedeem = { navController.navigate(Route.Redeem(it)) },
+                        onBack = navController::navigateUp,
+                    )
                 }
                 composable<Route.Redeem> {
                     RedeemScreen(
@@ -191,8 +198,13 @@ fun AppNavHost(
                     DeliverScreen(onDone = {
                         // Desde el código recién canjeado vuelve a Inicio (esa pantalla ya no está al día);
                         // desde Mis canjes vuelve a la lista, que se actualiza sola desde Room
-                        val fromRedeem = navController.previousBackStackEntry?.destination?.hasRoute<Route.Redeem>() == true
-                        if (fromRedeem) navController.popBackStack(Route.Home, inclusive = false) else navController.navigateUp()
+                        val previous = navController.previousBackStackEntry?.destination
+                        when {
+                            previous?.hasRoute<Route.Redeem>() == true -> navController.popBackStack(Route.Home, inclusive = false)
+                            // Desde el código de Mis canjes vuelve a la lista, no al código ya usado
+                            previous?.hasRoute<Route.Code>() == true -> navController.popBackStack<Route.Code>(inclusive = true)
+                            else -> navController.navigateUp()
+                        }
                     })
                 }
                 composable<Route.Profile> {
@@ -202,7 +214,13 @@ fun AppNavHost(
                     )
                 }
                 composable<Route.Redemptions>(deepLinks = listOf(navDeepLink { uriPattern = DeepLinks.REDEMPTIONS })) {
-                    RedemptionsScreen(onDeliverClick = { navController.navigate(Route.Deliver(it)) })
+                    RedemptionsScreen(onShowClick = { navController.navigate(Route.Code(it)) }, onBack = navController::navigateUp)
+                }
+                composable<Route.Code> {
+                    CodeScreen(
+                        onDeliver = { navController.navigate(Route.Deliver(it)) },
+                        onDone = navController::navigateUp,
+                    )
                 }
             }
         }
@@ -266,17 +284,19 @@ private fun BottomBar(navController: NavHostController) {
         tabs.forEach { tab ->
             NavigationBarItem(
                 selected = backStack?.destination?.hasRoute(tab.route::class) == true,
-                onClick = {
-                    // Inicio es la raíz después de entrar: cada pestaña guarda y recupera su propia pila
-                    navController.navigate(tab.route) {
-                        popUpTo<Route.Home> { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                },
+                onClick = { navController.navigateToTab(tab.route) },
                 icon = { Icon(tab.icon, contentDescription = null) },
                 label = { Text(stringResource(tab.label)) },
             )
         }
+    }
+}
+
+// Inicio es la raíz después de entrar: cada pestaña guarda y recupera su propia pila
+private fun NavHostController.navigateToTab(route: Route) {
+    navigate(route) {
+        popUpTo<Route.Home> { saveState = true }
+        launchSingleTop = true
+        restoreState = true
     }
 }
