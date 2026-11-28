@@ -30,7 +30,7 @@ class RedemptionsViewModelTest {
     private fun viewModel() = RedemptionsViewModel(GetRedemptions(redemptions), GetRewards(rewards), network)
 
     @Test
-    fun `pone los activos arriba y le pone titulo a cada canje`() = runTest {
+    fun `pone los activos arriba y le suma el premio a cada canje`() = runTest {
         rewards.rewards.value = listOf(reward("a"))
         val used = redemption("u", status = RedemptionStatus.USED)
         val active = redemption("a").copy(rewardId = "a")
@@ -39,7 +39,7 @@ class RedemptionsViewModelTest {
         vm.state.launchIn(CoroutineScope(backgroundScope.coroutineContext + UnconfinedTestDispatcher(testScheduler)))
 
         assertEquals(
-            UiState.Content(listOf(RedemptionRow(active, "Premio a"), RedemptionRow(used, null))),
+            UiState.Content(listOf(RedemptionRow(active, reward("a")), RedemptionRow(used, null))),
             vm.state.value.content,
         )
     }
