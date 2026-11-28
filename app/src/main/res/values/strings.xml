@@ -1,0 +1,302 @@
+<resources>
+    <string name="app_name">Take a Break</string>
+
+    <string name="tab_home">Inicio</string>
+    <string name="tab_explore">Explorar</string>
+    <string name="tab_activity">Actividad</string>
+    <string name="profile">Perfil</string>
+
+    <string name="points">%1$d pts</string>
+    <string name="home_today">Hoy: %1$d de %2$d pts</string>
+    <string name="home_empty">Todavía no hay pausas. Dejá el teléfono y volvé más tarde.</string>
+    <string name="explore_empty">Todavía no hay premios guardados.</string>
+    <string name="activity_week">Semana</string>
+    <string name="activity_month">Mes</string>
+    <string name="activity_hours_minutes">%1$d h %2$d min</string>
+    <string name="activity_hours">%1$d h</string>
+    <string name="activity_minutes">%1$d min</string>
+    <string name="activity_away_week">lejos del celu esta semana · +%1$d pts</string>
+    <string name="activity_away_month">lejos del celu este mes · +%1$d pts</string>
+    <string name="activity_empty_week">Tu semana arranca con tu primera pausa</string>
+    <string name="activity_empty_month">Tu mes arranca con tu primera pausa</string>
+    <string name="activity_goal">meta %1$s</string>
+    <string name="activity_chart_description">Minutos lejos del celu por día, con la meta diaria de %1$s</string>
+    <plurals name="activity_streak">
+        <item quantity="one">Racha de %1$d día</item>
+        <item quantity="other">Racha de %1$d días</item>
+    </plurals>
+    <string name="activity_record">Récord: %1$d</string>
+    <string name="activity_today">Hoy</string>
+    <string name="activity_yesterday">Ayer</string>
+    <string name="activity_session">%1$s – %2$s</string>
+    <string name="activity_session_detail">%1$s · %2$s</string>
+    <string name="activity_points_earned">+%1$d pts</string>
+    <string name="activity_how_title">Cómo sumás</string>
+    <string name="activity_rule_points">1 minuto de pausa = 1 punto</string>
+    <string name="activity_rule_minimum">Desde %1$d min (%2$d min el finde)</string>
+    <string name="activity_rule_rest">De %1$d a %2$d h no suma (dormir)</string>
+    <string name="activity_rule_pause_cap">Hasta %1$d h por pausa</string>
+    <string name="activity_rule_daily_cap">Hasta %1$d pts por día</string>
+    <!-- Motivo de cada pausa en lenguaje simple, para que ninguna regla quede oculta (principio P4) -->
+    <string name="reason_valid">pausa válida</string>
+    <string name="reason_declared_bonus">pausa válida · +%1$d de bonus</string>
+    <string name="reason_pause_cap">más de %1$d h: suma hasta %1$d h</string>
+    <string name="reason_too_short">muy corta: mínimo %1$d min</string>
+    <string name="reason_too_short_weekend">finde: mínimo %1$d min</string>
+    <string name="reason_rest_time">horario de descanso · no suma</string>
+    <string name="reason_daily_cap">ya llegaste al tope de hoy</string>
+    <string name="reason_clock_changed">cambió la hora del teléfono · no suma</string>
+    <string name="reason_service_active">había música, una llamada o navegación · no suma</string>
+    <string name="redemptions_empty">Todavía no canjeaste ningún premio.</string>
+    <string name="redemptions_unknown_reward">Premio que ya no está disponible</string>
+    <string name="redemptions_show">Mostrar</string>
+    <string name="redemptions_hide">Ocultar</string>
+    <string name="redemptions_expires_in">Vence en %1$d:%2$02d</string>
+    <string name="redemptions_used">Usado</string>
+    <string name="redemptions_expired">Vencido · los puntos volvieron a tu saldo</string>
+    <string name="redemptions_refunded">Devuelto · los puntos volvieron a tu saldo</string>
+    <string name="explore_updated_now">Actualizado recién</string>
+    <string name="explore_updated_ago">Actualizado hace %1$s</string>
+    <string name="explore_only_affordable">Me alcanza</string>
+    <string name="explore_use_location">Ordenar por cercanía</string>
+    <string name="explore_none_affordable">Todavía no te alcanza ningún premio.</string>
+    <string name="explore_business_distance">%1$s · a %2$s</string>
+    <string name="explore_distance_m">%1$d m</string>
+    <string name="explore_distance_km">%1$s km</string>
+    <string name="reward_not_found">No encontramos este premio.</string>
+
+    <string name="set_goal">Fijar como meta</string>
+    <string name="redeem">Canjear</string>
+    <string name="redeem_confirm">Confirmar canje</string>
+    <string name="redeem_needs_connection">Para canjear hace falta conexión. No se descontó ningún punto.</string>
+    <string name="my_redemptions">Mis canjes</string>
+    <string name="done">Listo</string>
+
+    <string name="onboarding_title">1 hora = 1 recompensa</string>
+    <string name="splash_name">take a break</string>
+    <string name="splash_tagline">Soltá el celu. Ganás vos.</string>
+    <string name="onboarding_skip">Saltar</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_start">Empezar</string>
+    <string name="onboarding_hour">1 hora</string>
+    <string name="onboarding_points">60 pts</string>
+    <string name="onboarding_1_title">Soltá el celu.</string>
+    <string name="onboarding_1_accent">Ganás vos.</string>
+    <string name="onboarding_1_body">Cada minuto que el teléfono descansa se convierte en puntos.</string>
+    <string name="onboarding_2_title">Canjeá en tu</string>
+    <string name="onboarding_2_accent">barrio.</string>
+    <string name="onboarding_2_body">Cafés, librerías y clases cerca tuyo con premios reales.</string>
+    <string name="onboarding_3_title">No tenés que</string>
+    <string name="onboarding_3_accent">hacer nada.</string>
+    <string name="onboarding_3_body">Detectamos tus pausas solos: solo miramos cuándo la pantalla se prende y se apaga.</string>
+    <string name="onboarding_reward_1">Café + medialuna</string>
+    <string name="onboarding_reward_1_place">Cuervo Café · 350 m</string>
+    <string name="onboarding_reward_2">15 % off en libros</string>
+    <string name="onboarding_reward_2_place">Bosque Libros · 900 m</string>
+    <string name="onboarding_reward_3">Clase de yoga</string>
+    <string name="onboarding_reward_3_place">Estudio Prana · 1,2 km</string>
+    <string name="onboarding_ring_label">sin el celu</string>
+    <string name="denied_title">Sin este acceso no podemos contar tus pausas</string>
+    <string name="denied_body">Android lo llama “Acceso a uso”. Solo leemos cuándo se prende la pantalla.</string>
+    <string name="denied_step_1">Tocá Abrir ajustes</string>
+    <string name="denied_step_2">Buscá Take a Break</string>
+    <string name="denied_step_3">Activá Permitir acceso</string>
+    <string name="denied_open_settings">Abrir ajustes</string>
+    <string name="denied_skip">Ahora no, solo ver premios</string>
+    <string name="continue_label">Continuar</string>
+
+    <string name="access_logo">take a break</string>
+    <string name="access_headline">Tu tiempo lejos del celu</string>
+    <string name="access_headline_accent">vale.</string>
+    <string name="access_subtitle">Entrás una vez y listo: el resto pasa solo.</string>
+    <string name="access_title">Entrá en un toque</string>
+    <string name="access_google">Continuar con Google</string>
+    <string name="access_email">Continuar con email</string>
+    <string name="access_google_icon">Logo de Google</string>
+    <string name="access_email_icon">Sobre de email</string>
+    <string name="access_google_disabled">El acceso con Google no está disponible en esta versión. Entrá con tu email.</string>
+    <string name="access_legal">Al continuar aceptás los Términos y la Política de privacidad.</string>
+    <string name="access_email_label">Email</string>
+    <string name="access_password_label">Contraseña</string>
+    <string name="access_password_hint">Mínimo %1$d caracteres</string>
+    <string name="access_register">Crear cuenta</string>
+    <string name="access_sign_in">Ingresar</string>
+    <string name="access_back">Volver</string>
+    <string name="access_loading">Entrando…</string>
+    <string name="access_error_invalid_email">Revisá el email: no tiene un formato válido.</string>
+    <string name="access_error_short_password">La contraseña tiene que tener al menos %1$d caracteres.</string>
+    <string name="access_error_email_taken">Ya existe una cuenta con ese email. Tocá Ingresar.</string>
+    <string name="access_error_wrong_credentials">El email o la contraseña no coinciden.</string>
+    <string name="access_error_google">No pudimos entrar con Google. Probá de nuevo o usá tu email.</string>
+    <string name="access_error_no_connection">Sin conexión. Conectate a internet para entrar.</string>
+
+    <string name="offline_banner">Sin conexión · tus pausas se siguen contando</string>
+    <string name="error_generic">Algo salió mal</string>
+    <string name="error_generic_body">No es por algo que hayas hecho. Probá de nuevo en un rato.</string>
+    <string name="error_offline_title">Sin conexión</string>
+    <string name="error_offline_body">Lo que ya está guardado sigue disponible y tus pausas se siguen contando. Conectate y reintentá.</string>
+    <string name="error_permission_title">Falta un permiso</string>
+    <string name="error_permission_body">Activalo en Ajustes para usar esta parte de la app.</string>
+    <string name="error_out_of_stock_title">Se agotó por hoy</string>
+    <string name="error_out_of_stock_body">Este premio no tiene más stock hoy. No se descontó ningún punto. Probá con otro o volvé mañana.</string>
+    <string name="error_insufficient_balance_title">Todavía no te alcanza</string>
+    <string name="error_insufficient_balance_body">Tu saldo confirmado no llega para este premio. No se descontó ningún punto.</string>
+    <string name="error_reward_unavailable_title">Este premio ya no está</string>
+    <string name="error_reward_unavailable_body">El comercio lo dio de baja. No se descontó ningún punto. Elegí otro premio.</string>
+    <string name="retry">Reintentar</string>
+    <string name="open_settings">Ir a Ajustes</string>
+    <string name="continue_offline">Seguir sin conexión</string>
+
+    <string name="profile_back">Volver</string>
+    <string name="profile_open">Abrir Perfil</string>
+    <string name="profile_total">Total histórico</string>
+    <string name="profile_redemptions_count">Canjes</string>
+    <plurals name="profile_active">
+        <item quantity="one">%1$d activo</item>
+        <item quantity="other">%1$d activos</item>
+    </plurals>
+    <string name="profile_goal">Mi meta</string>
+    <string name="profile_goal_none">Elegir</string>
+    <string name="profile_goal_pick">Elegí tu meta</string>
+    <string name="profile_goal_empty">Todavía no hay premios guardados. Conectate y abrí Explorar.</string>
+    <string name="profile_daily_goal">Meta diaria</string>
+    <string name="profile_notifications">Notificaciones</string>
+    <string name="profile_notifications_hint">Si las apagás, tus pausas se siguen sumando igual.</string>
+    <string name="profile_permissions">Permisos</string>
+    <string name="permission_usage">Acceso a uso</string>
+    <string name="permission_notifications">Avisos del sistema</string>
+    <string name="permission_location">Ubicación</string>
+    <string name="permission_battery">Sin límite de batería</string>
+    <string name="permission_granted">Activo</string>
+    <string name="permission_denied">Desactivado</string>
+    <string name="profile_sign_out">Cerrar sesión</string>
+    <string name="profile_sign_out_title">¿Cerrar sesión?</string>
+    <string name="profile_sign_out_body">Tus pausas y tus canjes quedan guardados en este teléfono. Para canjear vas a tener que volver a entrar.</string>
+    <string name="cancel">Cancelar</string>
+    <string name="minutes">%1$d min</string>
+    <string name="hours">%1$d h</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+
+    <string name="permissions_title">Un permiso y dos recomendados.</string>
+    <string name="permissions_body">Con el acceso a uso vemos cuándo se bloquea y desbloquea la pantalla, nunca qué apps usás. Sin él no podemos contar tus pausas.</string>
+    <string name="permissions_grant">Dar acceso a uso</string>
+    <string name="permissions_required">Obligatorio</string>
+    <string name="permissions_recommended">Recomendado</string>
+    <string name="permissions_usage_title">Acceso a uso</string>
+    <string name="permissions_notifications_title">Avisos</string>
+    <string name="permissions_notifications_body">Te avisamos cuando una pausa suma puntos.</string>
+    <string name="permissions_battery_title">Sin límite de batería</string>
+    <string name="permissions_battery_body">Sin esto el aviso puede tardar más, pero tus puntos se acreditan igual al abrir la app.</string>
+    <string name="permissions_allow">Activar</string>
+    <string name="permissions_active">Activo</string>
+
+    <string name="notification_channel">Pausas y canjes</string>
+    <string name="notification_break_validated">Break validado: +%1$d pts</string>
+    <string name="notification_breaks_validated">%1$d breaks validados: +%2$d pts</string>
+    <string name="notification_declared_bonus">(incluye +%1$d por break declarado)</string>
+    <string name="notification_goal_reached">. Ya te alcanza para %1$s</string>
+
+    <string name="profile_tile_title">Me tomo un break</string>
+    <string name="profile_tile_body">Tocá el tile en ajustes rápidos y bloqueá el teléfono en los 2 minutos siguientes: esa pausa suma un 10 % más. Si no bloqueás, no pasa nada.</string>
+    <string name="profile_tile_add">Agregar a ajustes rápidos</string>
+    <string name="profile_tile_manual">Para agregarlo, abrí los ajustes rápidos, tocá el lápiz y arrastrá "Me tomo un break".</string>
+    <string name="tile_label">Me tomo un break</string>
+    <string name="tile_subtitle_active">Bloqueá el teléfono</string>
+
+    <plurals name="home_streak">
+        <item quantity="one">Racha: %1$d día</item>
+        <item quantity="other">Racha: %1$d días seguidos</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="home_affordable">Te alcanza hoy</string>
+    <string name="home_goal">Tu meta: %1$s</string>
+    <string name="home_goal_reached">Ya te alcanza para tu meta.</string>
+    <string name="home_goal_missing">Te faltan %1$d pts · %2$s de pausa</string>
+    <string name="reward_missing">Te faltan %1$d pts · %2$s de pausa</string>
+
+    <string name="redeem_hold">Mantené presionado para confirmar</string>
+    <string name="redemptions_deliver">Entregar al comercio</string>
+    <string name="deliver_title">Confirmar entrega</string>
+    <string name="deliver_subtitle">El cajero escribe el PIN del local</string>
+    <string name="deliver_wrong_pin">PIN incorrecto. Te quedan %1$d intentos.</string>
+    <string name="deliver_delete">Borrar</string>
+    <string name="deliver_sending">Confirmando…</string>
+    <string name="deliver_done">Entrega confirmada. El canje quedó usado.</string>
+    <string name="deliver_rejected">Este canje se rechazó por demasiados PIN incorrectos. Los puntos volvieron al saldo.</string>
+    <string name="deliver_already_used">Este código ya se usó.</string>
+    <string name="deliver_expired">Este código venció. Los puntos volvieron al saldo.</string>
+    <string name="deliver_no_connection">Sin conexión. Hace falta internet para confirmar la entrega.</string>
+    <string name="deliver_failed">No pudimos confirmar la entrega. Probá de nuevo.</string>
+    <string name="home_pending">%1$d pts por confirmar. Se confirman solos cuando hay conexión; el aviso puede demorarse, los puntos no se pierden.</string>
+    <string name="redeem_now">Ahora %1$s</string>
+
+    <!-- Inicio con el diseño de Figma (frames 08 a 12) -->
+    <string name="home_your_points">Tus puntos</string>
+    <string name="home_pts_unit">pts</string>
+    <string name="home_away">≈ %1$s lejos del celu</string>
+    <string name="home_today_ring">hoy</string>
+    <string name="home_hero_description">Tenés %1$d puntos. Hoy sumaste %2$d de %3$d.</string>
+    <string name="home_goal_label">Tu meta</string>
+    <string name="home_goal_suggested">Próxima meta</string>
+    <string name="home_goal_progress">%1$d / %2$d pts</string>
+    <string name="home_goal_left">Faltan %1$d pts ≈ %2$s de break</string>
+    <string name="home_goal_ready">¡Ya te alcanza!</string>
+    <string name="home_streak_label">Racha</string>
+    <string name="home_week_label">Esta semana</string>
+    <string name="home_see_all">Ver todo</string>
+
+    <!-- Detalle del premio (frames 17 y 18) -->
+    <string name="back">Volver</string>
+    <string name="reward_affordable">Te alcanza</string>
+    <string name="reward_missing_chip">Faltan %1$d pts</string>
+    <string name="reward_missing_time">Son ≈ %1$s más de break</string>
+    <string name="reward_see_on_map">Ver en mapa</string>
+    <string name="reward_daily_stock">Hasta %1$d canjes por día</string>
+    <string name="reward_in_person">Canje presencial · el código dura 10 min</string>
+    <string name="reward_left_after">Después del canje te quedan %1$d pts</string>
+    <string name="reward_redeem_for">Canjear por %1$d pts</string>
+    <string name="reward_goal_set">Es tu meta</string>
+
+    <!-- Código (frame 20) -->
+    <string name="code_title">Mostrale esto al local</string>
+    <string name="code_qr_description">Código QR del canje %1$s</string>
+    <string name="code_expires_in">Vence en %1$02d:%2$02d</string>
+    <string name="code_brightness">Subimos el brillo para que se lea bien</string>
+    <string name="close">Cerrar</string>
+
+    <!-- Mis canjes (frame 26) -->
+    <string name="redemptions_active">Activos</string>
+    <string name="redemptions_previous">Anteriores</string>
+    <string name="redemptions_active_subtitle">%1$s · vence en %2$d:%3$02d</string>
+    <string name="redemptions_chip_used">Usado</string>
+    <string name="redemptions_chip_expired">Vencido</string>
+    <string name="redemptions_chip_refunded">Devuelto</string>
+    <string name="redemptions_used_on">Canjeado el %1$s</string>
+    <string name="redemptions_expired_on">Puntos devueltos · %1$s</string>
+    <string name="redemptions_refunded_on">Puntos devueltos · %1$s</string>
+
+    <!-- Explorar (frames 13 a 16) -->
+    <string name="explore_search_hint">Buscar café, librería, clase…</string>
+    <string name="explore_clear_search">Borrar búsqueda</string>
+    <string name="explore_all">Todo</string>
+    <plurals name="explore_count">
+        <item quantity="one">%1$d premio cerca</item>
+        <item quantity="other">%1$d premios cerca</item>
+    </plurals>
+    <string name="explore_sorted_distance">Ordenado por distancia</string>
+    <string name="explore_sorted_name">De la A a la Z · activá la ubicación para ordenar por cercanía</string>
+    <string name="explore_no_results">Nada coincide con la búsqueda. Probá con otra palabra o elegí Todo.</string>
+    <string name="explore_my_location">Mi ubicación</string>
+
+    <!-- Tipos de comercio -->
+    <string name="category_coffee">Café</string>
+    <string name="category_books">Librerías</string>
+    <string name="category_ice_cream">Heladerías</string>
+    <string name="category_wellness">Bienestar</string>
+    <string name="category_bakery">Panaderías</string>
+    <string name="category_grocery">Verdulerías</string>
+    <string name="category_other">Otros</string>
+</resources>
