@@ -1,5 +1,6 @@
 package com.takeabreak.domain.usecase
 
+import com.takeabreak.domain.model.BusinessCategory
 import com.takeabreak.domain.model.Coordinates
 import com.takeabreak.testing.reward
 import org.junit.Assert.assertEquals
@@ -52,5 +53,25 @@ class OrderRewardsTest {
 
         assertEquals(listOf(true, false), all.map { it.affordable })
         assertEquals(listOf("barato"), affordable.map { it.reward.id })
+    }
+
+    @Test
+    fun `la busqueda ignora tildes y mayusculas y mira el premio, el comercio y el barrio`() {
+        val cafe = reward("cafe").let { it.copy(title = "Medialuna", business = it.business.copy(name = "Café Pausa")) }
+        val libro = reward("libro").let { it.copy(title = "Señalador", business = it.business.copy(name = "Librería Hoja", neighborhood = "San Nicolás")) }
+
+        assertEquals(listOf("cafe"), OrderRewards(listOf(cafe, libro), null, 500, false, query = "CAFE").map { it.reward.id })
+        assertEquals(listOf("libro"), OrderRewards(listOf(cafe, libro), null, 500, false, query = "senal nicolas").map { it.reward.id })
+        assertEquals(2, OrderRewards(listOf(cafe, libro), null, 500, false, query = "  ").size)
+    }
+
+    @Test
+    fun `el filtro de categoria deja solo ese tipo de comercio`() {
+        val cafe = reward("cafe").let { it.copy(business = it.business.copy(category = BusinessCategory.COFFEE)) }
+        val libro = reward("libro").let { it.copy(business = it.business.copy(category = BusinessCategory.BOOKS)) }
+
+        val items = OrderRewards(listOf(cafe, libro), null, 500, false, category = BusinessCategory.BOOKS)
+
+        assertEquals(listOf("libro"), items.map { it.reward.id })
     }
 }
