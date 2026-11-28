@@ -30,6 +30,14 @@ object Palette {
     val SandInk = Color(0xFF6B4A0E)
     val Pink = Color(0xFFFFD3F2)
     val PinkInk = Color(0xFF6A1B54)
+    val Sky = Color(0xFFDCEBFF)
+    val SkyInk = Color(0xFF1E3A6B)
+    val Sand = Color(0xFFFFEBC2)
+    val Mint = Color(0xFFDDF2E6)
+    val Lilac = Color(0xFFECE3FF)
+    val LilacInk = Color(0xFF4B2E83)
+    val Skeleton = Color(0xFFECE6DA)
+    val Blue = Color(0xFF2F6BFF)
 }
 
 private val colors = lightColorScheme(
