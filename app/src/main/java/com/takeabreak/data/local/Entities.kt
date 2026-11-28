@@ -29,6 +29,7 @@ data class BusinessEntity(
     val lat: Double,
     val lng: Double,
     val openingHours: String,
+    val category: String = "OTHER",
 )
 
 @Entity(

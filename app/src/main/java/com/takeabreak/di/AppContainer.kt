@@ -72,7 +72,7 @@ class AppContainer(context: Context, private val baseUrl: String = BuildConfig.B
 
     internal val database by lazy {
         Room.databaseBuilder(appContext, AppDatabase::class.java, "takeabreak.db")
-            .addMigrations(AppDatabase.MIGRATION_1_2)
+            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
             .build()
     }
 

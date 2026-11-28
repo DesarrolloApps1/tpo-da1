@@ -26,6 +26,7 @@ data class BusinessDto(
     val lat: Double,
     val lng: Double,
     val openingHours: String,
+    val category: String = "OTHER",
 )
 
 @Serializable
