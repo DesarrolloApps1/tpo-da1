@@ -1,5 +1,6 @@
 package com.takeabreak.presentation.explore
 
+import com.takeabreak.domain.model.BusinessCategory
 import com.takeabreak.domain.model.Coordinates
 import com.takeabreak.domain.usecase.GetRewards
 import com.takeabreak.platform.location.LocationProvider
@@ -84,5 +85,30 @@ class ExploreViewModelTest {
         vm.toggleAffordable()
 
         assertEquals(listOf("cerca"), vm.listing.value.items.map { it.reward.id })
+    }
+
+    @Test
+    fun `busqueda, chips de categoria y Todo`() = runTest {
+        val cafe = reward("cafe").let { it.copy(title = "Café chico", business = it.business.copy(category = BusinessCategory.COFFEE)) }
+        val libro = reward("libro").let { it.copy(title = "Señalador", business = it.business.copy(category = BusinessCategory.BOOKS)) }
+        rewards.rewards.value = listOf(cafe, libro)
+        val vm = ExploreViewModel(GetRewards(rewards), network)
+        vm.listing.launchIn(CoroutineScope(backgroundScope.coroutineContext + UnconfinedTestDispatcher(testScheduler)))
+
+        assertEquals(listOf(BusinessCategory.COFFEE, BusinessCategory.BOOKS), vm.listing.value.categories)
+
+        vm.search("cafe")
+        assertEquals(listOf("cafe"), vm.listing.value.items.map { it.reward.id })
+
+        vm.search("")
+        vm.selectCategory(BusinessCategory.BOOKS)
+        assertEquals(listOf("libro"), vm.listing.value.items.map { it.reward.id })
+
+        // Tocar el chip elegido lo suelta, y Todo saca la categoría
+        vm.selectCategory(BusinessCategory.BOOKS)
+        assertEquals(null, vm.listing.value.category)
+        vm.selectCategory(BusinessCategory.COFFEE)
+        vm.clearFilters()
+        assertEquals(2, vm.listing.value.items.size)
     }
 }
