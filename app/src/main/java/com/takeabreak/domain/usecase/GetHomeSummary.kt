@@ -8,6 +8,7 @@ import com.takeabreak.domain.repository.RewardRepository
 import com.takeabreak.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import java.time.DayOfWeek
 import java.time.LocalDate
 
 class GetHomeSummary(
@@ -41,15 +42,21 @@ class GetHomeSummary(
         return combine(
             balances, history, settings.dailyGoal, settings.goalRewardId, rewards.observeRewards(),
         ) { balances, sessions, dailyGoal, goalId, catalog ->
+            val chosen = catalog.firstOrNull { it.id == goalId }
+            val suggested = catalog.filter { it.points > balances.spendable }.minByOrNull { it.points }
+            val weekStart = day.with(DayOfWeek.MONDAY)
             HomeSummary(
                 balance = balances.total,
                 pointsToday = sessions.filter { it.start.toLocalDate() == day }.sumOf { it.points },
                 dailyGoal = dailyGoal,
-                goal = catalog.firstOrNull { it.id == goalId },
+                // Sin meta elegida se sugiere el premio más barato que todavía no alcanza
+                goal = chosen ?: suggested,
+                goalSuggested = chosen == null && suggested != null,
                 streakDays = Streaks.current(Streaks.validDays(sessions), day),
                 affordable = catalog.filter { it.points <= balances.spendable },
                 pendingPoints = balances.pending,
                 spendable = balances.spendable,
+                weekMinutes = sessions.filter { !it.start.toLocalDate().isBefore(weekStart) }.sumOf { it.validMinutes },
             )
         }
     }
