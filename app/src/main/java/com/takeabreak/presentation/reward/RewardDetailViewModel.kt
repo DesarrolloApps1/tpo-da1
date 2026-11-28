@@ -36,6 +36,11 @@ class RewardDetailViewModel(
         .map { it.spendable }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
+    // Si el usuario ya lo eligió como meta (una meta sugerida no cuenta)
+    val isGoal: StateFlow<Boolean> = getHomeSummary()
+        .map { it.goal?.id == rewardId && !it.goalSuggested }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     fun setAsGoal() {
         viewModelScope.launch { setGoal(rewardId) }
     }
