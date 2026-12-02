@@ -38,7 +38,6 @@ android {
             buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8080/\"")
         }
         release {
-            // TODO: poner la URL de Render cuando el backend esté desplegado
             buildConfigField("String", "BASE_URL", "\"https://takeabreak-api.onrender.com/\"")
             isMinifyEnabled = false
         }
